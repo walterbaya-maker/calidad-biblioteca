@@ -128,6 +128,7 @@ public class PrestamoService {
                 prestamo.getFechaPrestamo(),
                 prestamo.getFechaDevolucion());
 
+        // DUPLICACIÓN INTENCIONAL
         if (dias <= 7) {
             return 0;
         }
