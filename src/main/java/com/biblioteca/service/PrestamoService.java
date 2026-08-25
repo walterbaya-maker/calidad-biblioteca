@@ -97,6 +97,29 @@ public class PrestamoService {
         prestamoRepository.save(prestamo);
     }
 
+    public void devolverLibro2(Long prestamoId) {
+
+        Prestamo prestamo =
+                prestamoRepository.findById(prestamoId).orElse(null);
+
+        if (prestamo == null) {
+            throw new RuntimeException("Préstamo inexistente");
+        }
+
+        if (prestamo.isDevuelto()) {
+            throw new RuntimeException("El préstamo ya fue devuelto");
+        }
+
+        prestamo.devolver();
+
+        Libro libro = prestamo.getLibro();
+
+        libro.setPrestado(false);
+
+        libroRepository.save(libro);
+        prestamoRepository.save(prestamo);
+    }
+
     public double calcularMulta(Prestamo prestamo) {
 
         if (prestamo == null) {
